@@ -37,3 +37,12 @@ A full-stack student registration web application built with HTML, CSS, JavaScri
    then delete that file immediately after
 
 ## Project Structure
+
+
+
+
+## Screenshots
+Coming soon
+
+## Author
+Built by [Michael Nworji] —  Solo Project
