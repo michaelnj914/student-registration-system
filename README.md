@@ -45,4 +45,4 @@ A full-stack student registration web application built with HTML, CSS, JavaScri
 Coming soon
 
 ## Author
-Built by [Michael Nworji] —  Solo Project
+Built by [Michael Nworji] —  Solo Project - Fresh Grad Student in B.Scs Computer Science
