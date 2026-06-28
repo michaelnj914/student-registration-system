@@ -1,0 +1,110 @@
+/* ── RESET ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── WRAPPER ── */
+.dashboard-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ── LOGIN BOX ── */
+.login-box {
+  background: white;
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.login-box h1 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.login-box .subtitle {
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-box h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+/* ── INPUTS ── */
+.login-box input {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #cdd5e0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  background: #fafbfc;
+  transition: border 0.2s;
+}
+
+.login-box input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  background: white;
+}
+
+/* ── ERROR / INFO MESSAGE ── */
+#loginMessage {
+  font-size: 13px;
+  color: #e53935;
+  margin-bottom: 10px;
+  min-height: 18px;
+  text-align: center;
+}
+
+/* ── LOGIN BUTTON ── */
+.btnlogin {
+  width: 100%;
+  padding: 12px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.btnlogin:hover {
+  background-color: #1558b0;
+}
+
+.btnlogin:disabled {
+  background-color: #9ab8e8;
+  cursor: not-allowed;
+}

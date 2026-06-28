@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <div class="form-container">
+
+    <div class="form-header">
+      <h2>Student Registration Form</h2>
+      <p>Fill out the form below completely</p>
+    </div>
+
+    <form id="registrationForm" method="POST" action="api/student_service.php">
+
+      <div class="section-box">
+        <div class="section-title">Personal Information</div>
+
+        <div class="form-group">
+          <label>First Name <span class="asterisk">*</span></label>
+          <input type="text" name="firstName" required />
+        </div>
+
+        <div class="form-group">
+          <label>Last Name <span class="asterisk">*</span></label>
+          <input type="text" name="lastName" required />
+        </div>
+
+        <div class="form-group">
+          <label>Email Address <span class="asterisk">*</span></label>
+          <input type="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" name="phone" />
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea name="address" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">Academic Information</div>
+
+        <div class="form-group">
+          <label>Course <span class="asterisk">*</span></label>
+          <select name="course" required>
+            <option value="">-- Select Course --</option>
+            <option value="BS Computer Science">BS Computer Science</option>
+            <option value="BS Information Technology">BS Information Technology</option>
+            <option value="BS Nursing">BS Nursing</option>
+            <option value="BS Education">BS Education</option>
+            <option value="BS Accountancy">BS Accountancy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Year Level <span class="asterisk">*</span></label>
+          <select name="yearLevel" required>
+            <option value="">-- Select Year --</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="responseMessage"></p>
+      <button type="submit" id="submitBtn">Submit Registration</button>
+
+    </form>
+
+    <!-- Success dialog — same as OJT -->
+    <dialog id="success-dialog">
+      <p id="success-message"></p>
+    </dialog>
+
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
