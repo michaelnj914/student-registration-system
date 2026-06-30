@@ -24,7 +24,7 @@ document
     const data = await response.json();
     if (data.success) {
       localStorage.removeItem("loggedInUser");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     }
   });
 
@@ -42,13 +42,25 @@ async function loadStats() {
   const data = await response.json();
 
   if (data.success) {
-    document.getElementById("statTotal").textContent = data.result.total || 0;
-    document.getElementById("statEnrolled").textContent =
-      data.result.enrolled || 0;
-    document.getElementById("statPending").textContent =
-      data.result.pending || 0;
-    document.getElementById("statRejected").textContent =
-      data.result.rejected || 0;
+    const total = data.result.total || 0;
+    const enrolled = data.result.enrolled || 0;
+    const pending = data.result.pending || 0;
+    const rejected = data.result.rejected || 0;
+
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statEnrolled").textContent = enrolled;
+    document.getElementById("statPending").textContent = pending;
+    document.getElementById("statRejected").textContent = rejected;
+
+    document.getElementById("statTotalSub").textContent =
+      total + " registered overall";
+
+    // Calculate percentages
+    const enrolledPct = total > 0 ? Math.round((enrolled / total) * 100) : 0;
+    const rejectedPct = total > 0 ? Math.round((rejected / total) * 100) : 0;
+
+    document.getElementById("statEnrolledPct").textContent = enrolledPct + "%";
+    document.getElementById("statRejectedPct").textContent = rejectedPct + "%";
   }
 }
 

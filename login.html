@@ -4,25 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/login.css" />
 </head>
-
 <body>
 
-  <div class="dashboard-wrapper">
-    <div id="loginSection" class="login-box">
+  <div class="bg-glow"></div>
 
-      <h1>Student Registration System</h1>
-      <p class="subtitle">Admin Panel</p>
+  <div class="login-wrap">
+    <div class="login-box">
 
-      <h2>Admin Login</h2>
+      <div class="login-logo">
+        <div class="logo-icon">🎓</div>
+        <h1>Edu<span>Reg</span></h1>
+        <p>Student Registration System</p>
+      </div>
 
-      <input id="username" placeholder="Username" required />
-      <input id="password" type="password" placeholder="Password" required />
+      <div class="login-heading">
+        <h2>Admin Login</h2>
+        <p>Enter your credentials to access the dashboard</p>
+      </div>
+
+      <div class="input-group">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input id="username" type="text" placeholder="Enter your username" required />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input id="password" type="password" placeholder="Enter your password" required />
+        </div>
+      </div>
 
       <p id="loginMessage"></p>
 
-      <button class="btnlogin" id="btnLogin">LOGIN</button>
+      <button class="btnlogin" id="btnLogin">Sign In →</button>
+
+      <a href="index.html" class="back-link">← Back to Home</a>
 
     </div>
   </div>

@@ -22,6 +22,14 @@ if (isset($_SERVER['HTTP_APICOMMAND'])) {
         // Stop script execution after logout
         exit();
     }
+
+    if ($api == 'change-password') {
+        if (isset($_POST['currentPassword']) && isset($_POST['newPassword'])) {
+            change_password($_POST['currentPassword'], $_POST['newPassword']);
+        }
+    }
+
+
     // Get all users
     if ($api == 'get-users') {
        if (!isset($_SESSION['admin']) && !isset($_SESSION['logged_in_user'])) {
@@ -273,4 +281,44 @@ function delete_user($id)
         // Return error response
         exit(json_encode(["success" => false, "message" => "Error deleting user: " . $conn->error]));
     }
+}
+
+
+function change_password($currentPassword, $newPassword) {
+    require_once "db_config.php";
+    $conn = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+
+    if ($conn->connect_error) {
+        exit(json_encode(["success" => false, "message" => "Connection failed"]));
+    }
+
+    $username = $_SESSION['admin'];
+
+    // Get the current admin record
+    $stmt = $conn->prepare("SELECT id, password FROM admin WHERE username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows == 0) {
+        exit(json_encode(["success" => false, "message" => "Admin not found"]));
+    }
+
+    $admin = $result->fetch_assoc();
+
+    // Verify current password — same pattern as login
+    if (!password_verify($currentPassword . $password_salt, $admin['password'])) {
+        exit(json_encode(["success" => false, "message" => "Current password is incorrect"]));
+    }
+
+    // Hash the new password
+    $hashedNewPassword = password_hash($newPassword . $password_salt, PASSWORD_DEFAULT);
+
+    $updateStmt = $conn->prepare("UPDATE admin SET password = ?, plain_password = ? WHERE id = ?");
+    $updateStmt->bind_param("ssi", $hashedNewPassword, $newPassword, $admin['id']);
+    $updateStmt->execute();
+
+    $conn->close();
+
+    exit(json_encode(["success" => true, "message" => "Password updated successfully"]));
 }

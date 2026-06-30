@@ -4,48 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-
 <body>
+
+  <div class="bg-glow"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-text">Edu<span>Reg</span></div>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </header>
+
   <div class="form-container">
 
+    <!-- FORM HEADER -->
     <div class="form-header">
-      <h2>Student Registration Form</h2>
-      <p>Fill out the form below completely</p>
+      <div class="form-badge">📋 Student Registration</div>
+      <h2>Register as a Student</h2>
+      <p>Fill out the form completely. All fields marked * are required.</p>
+    </div>
+
+    <!-- PROGRESS STEPS -->
+    <div class="progress">
+      <div class="step active">
+        <div class="step-num">1</div>
+        <div class="step-lbl">Personal Info</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step inactive">
+        <div class="step-num">2</div>
+        <div class="step-lbl">Academic Info</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step inactive">
+        <div class="step-num">3</div>
+        <div class="step-lbl">Submit</div>
+      </div>
     </div>
 
     <form id="registrationForm" method="POST" action="api/student_service.php">
 
+      <!-- PERSONAL INFO -->
       <div class="section-box">
         <div class="section-title">Personal Information</div>
 
-        <div class="form-group">
-          <label>First Name <span class="asterisk">*</span></label>
-          <input type="text" name="firstName" required />
-        </div>
-
-        <div class="form-group">
-          <label>Last Name <span class="asterisk">*</span></label>
-          <input type="text" name="lastName" required />
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="asterisk">*</span></label>
+            <input type="text" name="firstName" placeholder="e.g. Juan" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="asterisk">*</span></label>
+            <input type="text" name="lastName" placeholder="e.g. Dela Cruz" required />
+          </div>
         </div>
 
         <div class="form-group">
           <label>Email Address <span class="asterisk">*</span></label>
-          <input type="email" name="email" required />
+          <input type="email" name="email" placeholder="e.g. juan@email.com" required />
         </div>
 
         <div class="form-group">
           <label>Phone Number</label>
-          <input type="text" name="phone" />
+          <input type="text" name="phone" placeholder="e.g. 09123456789" />
         </div>
 
         <div class="form-group">
           <label>Address</label>
-          <textarea name="address" rows="3"></textarea>
+          <textarea name="address" rows="3" placeholder="e.g. 123 Main St, City"></textarea>
         </div>
       </div>
 
+      <!-- ACADEMIC INFO -->
       <div class="section-box">
         <div class="section-title">Academic Information</div>
 
@@ -74,12 +108,14 @@
       </div>
 
       <p id="responseMessage"></p>
-      <button type="submit" id="submitBtn">Submit Registration</button>
+      <button type="submit" id="submitBtn">Submit Registration →</button>
 
     </form>
 
-    <!-- Success dialog — same as OJT -->
+    <!-- Success dialog -->
     <dialog id="success-dialog">
+      <div class="dialog-icon">✅</div>
+      <h3>Registration Successful!</h3>
       <p id="success-message"></p>
     </dialog>
 

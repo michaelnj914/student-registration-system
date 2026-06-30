@@ -34,6 +34,15 @@ if (isset($_SERVER['HTTP_APICOMMAND'])) {
             update_status($_POST['id'], $_POST['status']);
         }
     }
+
+
+    if ($api == 'get-registrations-timeline') {
+        get_registrations_timeline();
+    }
+
+    if ($api == 'get-course-breakdown') {
+        get_course_breakdown();
+    }
 }
 
 // ---- FUNCTIONS ----
@@ -177,5 +186,51 @@ function get_stats() {
     $conn->close();
 
     exit(json_encode(["success" => true, "result" => $stats]));
+}
+
+
+function get_registrations_timeline() {
+    require_once "db_config.php";
+    $conn = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+
+    if ($conn->connect_error) {
+        exit(json_encode(["success" => false, "message" => "Connection failed"]));
+    }
+
+    // Group registrations by date — last 14 days
+    $result = $conn->query("
+        SELECT dateRegistered, COUNT(*) AS count
+        FROM students
+        WHERE dateRegistered >= DATE_SUB(CURDATE(), INTERVAL 14 DAY)
+        GROUP BY dateRegistered
+        ORDER BY dateRegistered ASC
+    ");
+
+    $rows = $result->fetch_all(MYSQLI_ASSOC);
+    $conn->close();
+
+    exit(json_encode(["success" => true, "result" => $rows]));
+}
+
+function get_course_breakdown() {
+    require_once "db_config.php";
+    $conn = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+
+    if ($conn->connect_error) {
+        exit(json_encode(["success" => false, "message" => "Connection failed"]));
+    }
+
+    // Group students by course
+    $result = $conn->query("
+        SELECT course, COUNT(*) AS count
+        FROM students
+        GROUP BY course
+        ORDER BY count DESC
+    ");
+
+    $rows = $result->fetch_all(MYSQLI_ASSOC);
+    $conn->close();
+
+    exit(json_encode(["success" => true, "result" => $rows]));
 }
 ?>

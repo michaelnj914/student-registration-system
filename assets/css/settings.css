@@ -1,0 +1,102 @@
+.settings-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 480px;
+  margin-bottom: 20px;
+}
+
+.settings-card-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.settings-card-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 4px;
+}
+
+.settings-card-header p {
+  font-size: 12px;
+  color: #475569;
+}
+
+.settings-card .form-group {
+  margin-bottom: 16px;
+}
+
+.settings-card label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.settings-card input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  font-size: 14px;
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.settings-card input:focus {
+  border-color: #38bdf8;
+  background: rgba(56,189,248,0.05);
+}
+
+#settingsMessage {
+  font-size: 13px;
+  margin: 12px 0;
+  min-height: 18px;
+}
+
+#settingsMessage.error   { color: #f87171; }
+#settingsMessage.success { color: #4ade80; }
+
+#btnUpdatePassword {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+
+#btnUpdatePassword:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(56,189,248,0.25);
+}
+
+#btnUpdatePassword:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 13px;
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label { color: #475569; }
+.info-value { color: #e2e8f0; font-weight: 500; }
